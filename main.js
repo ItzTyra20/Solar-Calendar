@@ -4,11 +4,8 @@ const path = require('path');
 function createWindow() {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
-    width: 550,
-    height: 580,
-    webPreferences: {
-      preload: path.join(__dirname, 'preload.js') // We will create this file later if needed for security.
-    }
+    fullscreen: true,
+    webPreferences: {}
   });
 
   // and load the index.html of the app.

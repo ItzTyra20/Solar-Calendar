@@ -17,7 +17,7 @@
     border-radius: 8px;
     font-family: Arial, sans-serif;
     font-size: 14px;
-    width: 220px;
+    width: 250px;
   }
   #info-box-container h4 {
     margin-top: 0;
@@ -48,10 +48,17 @@
     align-items: center;
     margin-bottom: 4px;
   }
+  .meteor-photo {
+    max-width: 100%; /* Ensures image is never wider than its container */
+    height: auto; /* Maintains aspect ratio */
+    border-radius: 4px;
+    margin-top: 6px;
+    display: none; /* Hidden by default */
+  }
   #calendar-container {
     position: absolute;
     bottom: 10px;
-    left: 10px;
+    right: 10px;
     width: 210px;
     background-color: rgba(40, 40, 40, 0.8);
     color: white;
