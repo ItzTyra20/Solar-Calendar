@@ -1,24 +1,15 @@
 {
-  "name": "solar-calendar",
+  "name": "meteor-orbit-tracker",
   "version": "1.0.0",
-  "description": "",
-  "homepage": "https://github.com/ItzTyra20/Solar-Calendar#readme",
-  "bugs": {
-    "url": "https://github.com/ItzTyra20/Solar-Calendar/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ItzTyra20/Solar-Calendar.git"
-  },
-  "license": "ISC",
-  "author": "",
-  "type": "commonjs",
-  "main": "index.js",
+  "description": "An Electron app to track meteor locations in their orbit.",
+  "main": "main.js",
   "scripts": {
-    "start": "electron .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "electron ."
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
   "devDependencies": {
-    "electron": "^39.1.1"
+    "electron": "^28.0.0"
   }
 }

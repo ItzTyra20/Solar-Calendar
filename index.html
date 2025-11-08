@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'">
+<title>Meteor Orbit Tracker</title>
+<style>
+  body, html { margin: 0; padding: 0; overflow: hidden; }
+  canvas { background: #000; display: block; }
+  #info-box-container {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(40, 40, 40, 0.7);
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    width: 220px;
+  }
+  #info-box-container h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #777;
+    padding-bottom: 5px;
+  }
+  #checklist-container {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(40, 40, 40, 0.7);
+    color: white;
+    padding: 8px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+  }
+  #checklist-container h4 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #777;
+    padding-bottom: 4px;
+  }
+  .checklist-item label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  #calendar-container {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: 210px;
+    background-color: rgba(40, 40, 40, 0.8);
+    color: white;
+    padding: 6px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+  }
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .calendar-header button {
+    background: #555; border: none; color: white; padding: 2px 6px; cursor: pointer; border-radius: 3px;
+  }
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    text-align: center;
+  }
+  .calendar-grid div {
+    padding: 3px;
+    font-size: 10px;
+  }
+  .calendar-day { cursor: pointer; border-radius: 4px; }
+  .calendar-day:hover { background-color: #555; }
+  .selected-day { background-color: #4682B4; color: white; }
+</style>
+</head>
+<body>
+<canvas id="orbitCanvas"></canvas>
+<div id="info-box-container">
+  <h4>Visible Meteor Info</h4>
+  <div id="meteor-info"></div>
+</div>
+<div id="checklist-container">
+  <h4>Toggle Meteors</h4>
+  <div id="meteor-checklist"></div>
+</div>
+<div id="calendar-container">
+  <div class="calendar-header">
+    <button id="prev-month">&lt;</button>
+    <h4 id="current-month-year" style="margin: 0;"></h4>
+    <button id="next-month">&gt;</button>
+  </div>
+  <div class="calendar-grid" id="calendar-grid"></div>
+</div>
+<script src="./renderer.js"></script>
+</body>
+</html>
